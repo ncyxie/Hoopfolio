@@ -39,9 +39,19 @@ Duomenys perduodami per REST API JSON formatu. Autentifikacijai naudojami JWT pr
 
 ## 3. Diegimas ir paleidimas
 
+### Viešai pasiekiama sistema
+
+Kliento ir serverio dalys publikuojamos Vercel platformoje, PostgreSQL duomenų bazė talpinama Neon platformoje.
+
+- Naudotojo sąsaja: https://hoopfolio-app.vercel.app
+- REST API: https://hoopfolio-api.vercel.app
+- Swagger: https://hoopfolio-api.vercel.app/docs
+
+### Vietinis paleidimas
+
 Reikalavimai: Python, PostgreSQL, Node.js ir npm. Komandos pateiktos Windows PowerShell aplinkai.
 
-### Serverio dalis
+#### Serverio dalis
 
 ```powershell
 python -m venv .venv
@@ -59,7 +69,7 @@ python seed.py
 python -m uvicorn main:app --reload
 ```
 
-### Kliento dalis
+#### Kliento dalis
 
 Atskirame terminale:
 
@@ -119,7 +129,7 @@ Peržiūros adresas `http://localhost:4173` įtraukiamas į `FRONTEND_ORIGINS` f
 
 ### Testavimo duomenų bazės atkūrimas
 
-Tik vietinei testavimo duomenų bazei. Sustabdžius serverį, patikrinama `.env` konfigūracija. Komandos ištrina lenteles ir jų duomenis.
+Tik vietinei testavimo duomenų bazei. Sustabdžius serverį, pašalinamas debesijos `DATABASE_URL` kintamasis iš terminalo aplinkos (jei nustatytas) ir patikrinama, ar `.env` nurodyta vietinė duomenų bazė, o ne debesijos `DATABASE_URL`. Komandos ištrina lenteles ir jų duomenis.
 
 ```powershell
 python -c "from database import engine; from models import Base; Base.metadata.drop_all(bind=engine)"
