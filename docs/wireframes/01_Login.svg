@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#fafafa" stroke="none"/>
+<rect x="0" y="0" width="1440" height="80" rx="0" fill="#fff" stroke="none"/>
+<line x1="0" y1="79" x2="1440" y2="79" stroke="#b8b8be" stroke-width="1"/>
+<text x="96" y="49" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#27272a" text-anchor="start">hoopfolio.</text>
+<text x="1344" y="48" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#71717a" text-anchor="end">Basketball scouting</text>
+<rect x="0" y="840" width="1440" height="60" rx="0" fill="#f1f1f3" stroke="none"/>
+<line x1="0" y1="840" x2="1440" y2="840" stroke="#b8b8be" stroke-width="1"/>
+<text x="96" y="875" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Hoopfolio  /  Basketball scouting</text>
+<text x="1344" y="875" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="end">GitHub  ·  Project documentation</text>
+<rect x="96" y="140" width="600" height="630" rx="0" fill="#f1f1f3" stroke="#b8b8be"/>
+<line x1="96" y1="140" x2="696" y2="770" stroke="#b8b8be" stroke-width="1"/>
+<line x1="696" y1="140" x2="96" y2="770" stroke="#b8b8be" stroke-width="1"/>
+<rect x="311.0" y="440.0" width="170" height="30" rx="2" fill="#fff" stroke="none"/>
+<text x="396.0" y="460.0" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#71717a" text-anchor="middle">Basketball photo</text>
+<text x="790" y="220" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#27272a" text-anchor="start">Sign in</text>
+<text x="790" y="254" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#71717a" text-anchor="start">Access your scouting workspace.</text>
+<text x="790" y="314" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Email</text>
+<rect x="790" y="324" width="460" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="802" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">name@example.com</text>
+<text x="790" y="404" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Password</text>
+<rect x="790" y="414" width="460" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="802" y="440" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Enter password</text>
+<rect x="790" y="480" width="460" height="48" rx="6" fill="#52525b" stroke="#52525b"/>
+<text x="1020.0" y="509.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Sign in</text>
+<text x="790" y="570" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#71717a" text-anchor="start">New to Hoopfolio?</text>
+<text x="930" y="570" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#27272a" text-anchor="start">Create an account</text>
+</svg>

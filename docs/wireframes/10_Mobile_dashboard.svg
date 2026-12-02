@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect x="0" y="0" width="390" height="844" rx="0" fill="#fafafa" stroke="none"/>
+<rect x="0" y="0" width="390" height="64" rx="0" fill="#fff" stroke="none"/>
+<line x1="0" y1="64" x2="390" y2="64" stroke="#b8b8be" stroke-width="1"/>
+<text x="20" y="40" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#27272a" text-anchor="start">hoopfolio.</text>
+<rect x="330" y="15" width="40" height="34" rx="5" fill="#fff" stroke="#b8b8be"/>
+<line x1="340" y1="25" x2="360" y2="25" stroke="#27272a" stroke-width="1"/>
+<line x1="340" y1="32" x2="360" y2="32" stroke="#27272a" stroke-width="1"/>
+<line x1="340" y1="39" x2="360" y2="39" stroke="#27272a" stroke-width="1"/>
+<rect x="16" y="84" width="358" height="148" rx="6" fill="#f1f1f3" stroke="#b8b8be"/>
+<text x="30" y="111" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#71717a" text-anchor="start">Basketball scouting</text>
+<text x="30" y="143" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#27272a" text-anchor="start">Scouting overview</text>
+<rect x="252" y="163" width="108" height="55" rx="0" fill="#f1f1f3" stroke="#b8b8be"/>
+<line x1="252" y1="163" x2="360" y2="218" stroke="#b8b8be" stroke-width="1"/>
+<line x1="360" y1="163" x2="252" y2="218" stroke="#b8b8be" stroke-width="1"/>
+<rect x="273.0" y="175.5" width="66" height="30" rx="2" fill="#fff" stroke="none"/>
+<text x="306.0" y="195.5" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#71717a" text-anchor="middle">Photo</text>
+<text x="30" y="183" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#27272a" text-anchor="start">Track your scouting</text>
+<text x="30" y="201" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#27272a" text-anchor="start">collections.</text>
+<rect x="16" y="248" width="358" height="70" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="32" y="288" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#71717a" text-anchor="start">Watchlists</text>
+<text x="356" y="292" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#27272a" text-anchor="end">05</text>
+<rect x="16" y="330" width="358" height="70" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="32" y="370" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#71717a" text-anchor="start">Entries</text>
+<text x="356" y="374" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#27272a" text-anchor="end">14</text>
+<rect x="16" y="412" width="358" height="70" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="32" y="452" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#71717a" text-anchor="start">Reports</text>
+<text x="356" y="456" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#27272a" text-anchor="end">18</text>
+<text x="16" y="530" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#27272a" text-anchor="start">Watchlist overview</text>
+<rect x="16" y="547" width="358" height="56" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="28" y="570" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#27272a" text-anchor="start">Demo - Bendras stebėjimas</text>
+<text x="28" y="589" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#71717a" text-anchor="start">Entries / reports</text>
+<text x="357" y="580" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#27272a" text-anchor="end">›</text>
+<rect x="16" y="612" width="358" height="56" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="28" y="635" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#27272a" text-anchor="start">Demo - Eurolygos komandos</text>
+<text x="28" y="654" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#71717a" text-anchor="start">Entries / reports</text>
+<text x="357" y="645" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#27272a" text-anchor="end">›</text>
+<rect x="16" y="686" width="358" height="43" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="195.0" y="712.5" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">View watchlists</text>
+<rect x="0" y="775" width="390" height="69" rx="0" fill="#f1f1f3" stroke="none"/>
+<line x1="0" y1="775" x2="390" y2="775" stroke="#b8b8be" stroke-width="1"/>
+<text x="20" y="802" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Hoopfolio</text>
+<text x="20" y="824" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#71717a" text-anchor="start">GitHub  ·  Project documentation</text>
+</svg>

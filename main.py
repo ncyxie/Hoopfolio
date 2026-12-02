@@ -1,4 +1,9 @@
+import os
+
 from fastapi import FastAPI, HTTPException, Query, Depends
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import select, func
 from sqlalchemy.orm import Session
@@ -22,6 +27,26 @@ from schemas import (
 app = FastAPI(title="Hoopfolio API")
 app.include_router(auth_router)
 
+# Leidžiame užklausas tik iš nurodytų frontend adresų.
+frontend_origins = os.getenv(
+    "FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
+).split(",")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[origin.strip() for origin in frontend_origins if origin.strip()],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, error):
+    # Grąžiname lauko pavadinimą, bet ne kliento įvestą reikšmę.
+    details = []
+    for item in error.errors():
+        details.append({"loc": item["loc"], "msg": "Netinkama reikšmė", "type": item["type"]})
+    return JSONResponse(status_code=422, content={"detail": details})
+
 
 # --------------------------------------------------
 # AUTORIZACIJOS TAISYKLĖS
@@ -32,7 +57,7 @@ def require_editor(user: User):
     if user.role not in (UserRole.analyst, UserRole.admin):
         raise HTTPException(
             status_code=403,
-            detail="Reikia analitiko arba administratoriaus teisių",
+            detail="Neturite teisės atlikti šio veiksmo",
         )
 
 
@@ -42,13 +67,13 @@ def require_watchlist_owner(watchlist: Watchlist | None, user: User):
 
     # Admin gali valdyti visus sąrašus, analyst - tik savo.
     if user.role != UserRole.admin and watchlist.owner_id != user.id:
-        raise HTTPException(status_code=403, detail="Negalite keisti svetimo stebėjimo sąrašo")
+        raise HTTPException(status_code=403, detail="Neturite teisės atlikti šio veiksmo")
 
 
 def require_report_author(report: ScoutingReport, user: User):
     # Admin gali keisti visas ataskaitas, analyst - tik savo.
     if user.role != UserRole.admin and report.author_id != user.id:
-        raise HTTPException(status_code=403, detail="Negalite keisti svetimos ataskaitos")
+        raise HTTPException(status_code=403, detail="Neturite teisės atlikti šio veiksmo")
 
 
 
@@ -585,7 +610,7 @@ class ChangeRoleData(BaseModel):
 @app.get("/admin/users", response_model=list[UserResponse])
 def get_users(user: User = Depends(get_current_user)):
     if user.role != UserRole.admin:
-        raise HTTPException(status_code=403, detail="Tik administratoriui")
+        raise HTTPException(status_code=403, detail="Neturite teisės atlikti šio veiksmo")
 
     with Session(engine) as session:
         return session.scalars(select(User).order_by(User.id)).all()
@@ -598,7 +623,7 @@ def change_user_role(
     user: User = Depends(get_current_user),
 ):
     if user.role != UserRole.admin:
-        raise HTTPException(status_code=403, detail="Tik administratoriui")
+        raise HTTPException(status_code=403, detail="Neturite teisės atlikti šio veiksmo")
 
     with Session(engine) as session:
         target = session.get(User, user_id)

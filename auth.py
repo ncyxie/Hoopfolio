@@ -91,7 +91,7 @@ def read_access_token(
 ) -> dict:
     error = HTTPException(
         status_code=401,
-        detail="Trūksta arba negalioja prisijungimo žetonas",
+        detail="Prisijungimas nebegalioja",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
@@ -131,10 +131,10 @@ def get_current_user(data: dict = Depends(read_access_token)) -> User:
 
         # Patikriname, ar JWT naudotojas ir rolė sutampa su DB.
         if user is None or login_session.user_id != user.id:
-            raise HTTPException(status_code=401, detail="Naudotojo duomenys nebegalioja")
+            raise HTTPException(status_code=401, detail="Prisijungimas nebegalioja")
 
         if data["role"] != user.role.value:
-            raise HTTPException(status_code=401, detail="Naudotojo rolė pasikeitė")
+            raise HTTPException(status_code=401, detail="Prisijungimas nebegalioja")
 
         return user
 
@@ -150,7 +150,7 @@ def register(data: RegisterData):
     with Session(engine) as session:
         existing_user = session.scalar(select(User).where(User.email == email))
         if existing_user is not None:
-            raise HTTPException(status_code=409, detail="El. paštas jau naudojamas")
+            raise HTTPException(status_code=409, detail="Registracija nepavyko")
 
         user = User(
             email=email,
@@ -164,7 +164,7 @@ def register(data: RegisterData):
         except IntegrityError:
             # Apsauga, jei du žmonės tuo pačiu metu registruojasi tuo pačiu el. paštu.
             session.rollback()
-            raise HTTPException(status_code=409, detail="El. paštas jau naudojamas")
+            raise HTTPException(status_code=409, detail="Registracija nepavyko")
 
         session.refresh(user)
         return user
@@ -212,15 +212,15 @@ def refresh(data: RefreshData):
         login_session = session.scalar(query.with_for_update())
 
         if login_session is None or login_session.revoked:
-            raise HTTPException(status_code=401, detail="Refresh token nebegalioja")
+            raise HTTPException(status_code=401, detail="Prisijungimas nebegalioja")
 
         now = int(datetime.now(timezone.utc).timestamp())
         if login_session.expires_at <= now:
-            raise HTTPException(status_code=401, detail="Refresh token nebegalioja")
+            raise HTTPException(status_code=401, detail="Prisijungimas nebegalioja")
 
         user = session.get(User, login_session.user_id)
         if user is None:
-            raise HTTPException(status_code=401, detail="Naudotojas nerastas")
+            raise HTTPException(status_code=401, detail="Prisijungimas nebegalioja")
 
         # Naujas refresh žetonas pakeičia senąjį toje pačioje sesijoje.
         new_refresh_token = secrets.token_urlsafe(48)

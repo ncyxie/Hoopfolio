@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#fafafa" stroke="none"/>
+<rect x="0" y="0" width="1440" height="80" rx="0" fill="#fff" stroke="none"/>
+<line x1="0" y1="79" x2="1440" y2="79" stroke="#b8b8be" stroke-width="1"/>
+<text x="96" y="49" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#27272a" text-anchor="start">hoopfolio.</text>
+<text x="455" y="48" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Overview</text>
+<text x="590" y="48" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#27272a" text-anchor="start">Watchlists</text>
+<line x1="590" y1="57" x2="670" y2="57" stroke="#27272a" stroke-width="1"/>
+<text x="735" y="48" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Administration</text>
+<text x="1195" y="35" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="end">skautas@example.com</text>
+<text x="1195" y="57" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#71717a" text-anchor="end">Admin</text>
+<rect x="1220" y="20" width="124" height="40" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1282.0" y="45.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Sign out</text>
+<rect x="0" y="840" width="1440" height="60" rx="0" fill="#f1f1f3" stroke="none"/>
+<line x1="0" y1="840" x2="1440" y2="840" stroke="#b8b8be" stroke-width="1"/>
+<text x="96" y="875" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Hoopfolio  /  Basketball scouting</text>
+<text x="1344" y="875" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="end">GitHub  ·  Project documentation</text>
+<text x="96" y="116" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Watchlists  /  Demo - Bendras stebėjimas</text>
+<text x="96" y="165" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#27272a" text-anchor="start">Demo - Bendras stebėjimas</text>
+<text x="96" y="196" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#71717a" text-anchor="start">Stebėti skirtingus žaidėjus ir komandas</text>
+<text x="96" y="222" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Owner: Skautas A</text>
+<rect x="1138" y="146" width="90" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1183.0" y="172.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Edit</text>
+<rect x="1240" y="146" width="104" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1292.0" y="172.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Delete</text>
+<text x="96" y="288" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#27272a" text-anchor="start">Entries</text>
+<rect x="1160" y="258" width="184" height="42" rx="6" fill="#52525b" stroke="#52525b"/>
+<text x="1252.0" y="284.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">+ Add entry</text>
+<text x="96" y="332" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Type</text>
+<rect x="96" y="342" width="238" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="108" y="368" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">All types  v</text>
+<text x="350" y="332" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Status</text>
+<rect x="350" y="342" width="238" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="362" y="368" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">All statuses  v</text>
+<text x="604" y="332" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Priority</text>
+<rect x="604" y="342" width="238" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="616" y="368" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">All priorities  v</text>
+<rect x="858" y="342" width="112" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="914.0" y="368.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Filter</text>
+<rect x="96" y="414" width="1248" height="304" rx="6" fill="#fff" stroke="#b8b8be"/>
+<rect x="96" y="414" width="1248" height="45" rx="6" fill="#f1f1f3" stroke="none"/>
+<text x="116" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717a" text-anchor="start">Name</text>
+<text x="560" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717a" text-anchor="start">Type</text>
+<text x="690" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717a" text-anchor="start">Status</text>
+<text x="840" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717a" text-anchor="start">Priority</text>
+<text x="1060" y="442" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#71717a" text-anchor="start">Actions</text>
+<line x1="96" y1="459" x2="1344" y2="459" stroke="#b8b8be" stroke-width="1"/>
+<text x="116" y="497" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#27272a" text-anchor="start">Lukas Valaitis</text>
+<text x="560" y="497" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Player</text>
+<text x="690" y="497" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Watching</text>
+<text x="840" y="497" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">High</text>
+<rect x="1010" y="472" width="96" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1058.0" y="496.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Open</text>
+<rect x="1118" y="472" width="84" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1160.0" y="496.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Edit</text>
+<rect x="1214" y="472" width="110" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1269.0" y="496.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Delete</text>
+<line x1="96" y1="523" x2="1344" y2="523" stroke="#b8b8be" stroke-width="1"/>
+<text x="116" y="561" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#27272a" text-anchor="start">Vilniaus Sakalai</text>
+<text x="560" y="561" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Team</text>
+<text x="690" y="561" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">New</text>
+<text x="840" y="561" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Medium</text>
+<rect x="1010" y="536" width="96" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1058.0" y="560.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Open</text>
+<rect x="1118" y="536" width="84" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1160.0" y="560.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Edit</text>
+<rect x="1214" y="536" width="110" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1269.0" y="560.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Delete</text>
+<line x1="96" y1="587" x2="1344" y2="587" stroke="#b8b8be" stroke-width="1"/>
+<text x="116" y="625" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#27272a" text-anchor="start">Dominykas Petrauskas</text>
+<text x="560" y="625" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Player</text>
+<text x="690" y="625" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Watching</text>
+<text x="840" y="625" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Low</text>
+<rect x="1010" y="600" width="96" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1058.0" y="624.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Open</text>
+<rect x="1118" y="600" width="84" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1160.0" y="624.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Edit</text>
+<rect x="1214" y="600" width="110" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1269.0" y="624.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Delete</text>
+<line x1="96" y1="651" x2="1344" y2="651" stroke="#b8b8be" stroke-width="1"/>
+<text x="116" y="689" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#27272a" text-anchor="start">Kauno Perkūnas</text>
+<text x="560" y="689" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Team</text>
+<text x="690" y="689" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Closed</text>
+<text x="840" y="689" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#27272a" text-anchor="start">Low</text>
+<rect x="1010" y="664" width="96" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1058.0" y="688.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Open</text>
+<rect x="1118" y="664" width="84" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1160.0" y="688.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Edit</text>
+<rect x="1214" y="664" width="110" height="38" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1269.0" y="688.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Delete</text>
+<rect x="1022" y="747" width="100" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1072.0" y="773.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Previous</text>
+<text x="1150" y="773" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Page 1</text>
+<rect x="1244" y="747" width="100" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="1294.0" y="773.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Next</text>
+<rect x="0" y="0" width="1440" height="900" fill="#27272a" opacity="0.24"/>
+<rect x="420" y="145" width="600" height="610" rx="10" fill="#fff" stroke="#929299"/>
+<text x="448" y="188" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#27272a" text-anchor="start">Add entry</text>
+<text x="990" y="184" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#71717a" text-anchor="end">×</text>
+<text x="448" y="214" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Add a player or team to this watchlist.</text>
+<line x1="420" y1="235" x2="1020" y2="235" stroke="#b8b8be" stroke-width="1"/>
+<text x="448" y="269" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Name</text>
+<rect x="448" y="279" width="544" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="460" y="305" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Player or team name</text>
+<text x="448" y="350" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Type</text>
+<circle cx="456" cy="374" r="7" fill="white" stroke="#b8b8be"/>
+<text x="471" y="379" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#27272a" text-anchor="start">Player</text>
+<circle cx="593" cy="374" r="7" fill="white" stroke="#b8b8be"/>
+<text x="608" y="379" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#27272a" text-anchor="start">Team</text>
+<circle cx="456" cy="374" r="4" fill="#27272a"/>
+<text x="448" y="427" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Status</text>
+<rect x="448" y="437" width="262" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="460" y="463" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">New  v</text>
+<text x="730" y="427" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Priority</text>
+<rect x="730" y="437" width="262" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="742" y="463" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Medium  v</text>
+<text x="448" y="511" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="start">Context (optional)</text>
+<rect x="448" y="521" width="544" height="100" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="460" y="547" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#71717a" text-anchor="start">Additional information...</text>
+<line x1="420" y1="679" x2="1020" y2="679" stroke="#b8b8be" stroke-width="1"/>
+<rect x="784" y="696" width="96" height="42" rx="6" fill="#fff" stroke="#b8b8be"/>
+<text x="832.0" y="722.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#27272a" text-anchor="middle">Cancel</text>
+<rect x="892" y="696" width="100" height="42" rx="6" fill="#52525b" stroke="#52525b"/>
+<text x="942.0" y="722.0" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Save</text>
+</svg>
