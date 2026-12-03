@@ -1,0 +1,2045 @@
+openapi: 3.1.0
+info:
+  title: Hoopfolio API
+  version: 1.0.0
+  description: 'Krepšinio žaidėjų ir komandų skautavimo sistemos REST API. Hierarchija: stebėjimo sąrašas → stebimas
+    objektas → skautavimo ataskaita. Visiems metodams, išskyrus registraciją, prisijungimą, žetonų atnaujinimą ir
+    GET /, reikia antraštės Authorization: Bearer <access_token>. Sąrašų metodai priima page (nuo 1) ir per_page
+    (1–100, numatytoji 10) parametrus.'
+paths:
+  /auth/register:
+    post:
+      tags:
+      - Autentifikacija
+      summary: Registracija
+      operationId: register_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterData'
+            example:
+              email: naujas.skautas@example.com
+              password: Krepsinis2026
+        required: true
+      responses:
+        '201':
+          description: Resursas sukurtas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                id: 4
+                email: naujas.skautas@example.com
+                role: reader
+        '409':
+          description: Konfliktas su esama resursų būsena
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Registracija nepavyko
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - email
+                  msg: Netinkama reikšmė
+                  type: value_error
+      description: Sukuria naują paskyrą. Naujam naudotojui visada priskiriama reader rolė.
+  /auth/login:
+    post:
+      tags:
+      - Autentifikacija
+      summary: Prisijungimas
+      operationId: login_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginData'
+            example:
+              email: skautas@example.com
+              password: Hoopfolio123
+        required: true
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ...
+                refresh_token: 4NNUJselMo9GCJcN_mgLPzSj...
+                token_type: bearer
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neteisingas el. paštas arba slaptažodis
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - password
+                  msg: Netinkama reikšmė
+                  type: missing
+      description: Grąžina 15 min. galiojantį JWT prieigos žetoną ir 7 dienas galiojantį atnaujinimo žetoną.
+  /auth/refresh:
+    post:
+      tags:
+      - Autentifikacija
+      summary: Žetonų atnaujinimas
+      operationId: refresh_auth_refresh_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshData'
+            example:
+              refresh_token: 4NNUJselMo9GCJcN_mgLPzSj...
+        required: true
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+              example:
+                access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ...
+                refresh_token: 4NNUJselMo9GCJcN_mgLPzSj...
+                token_type: bearer
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - refresh_token
+                  msg: Netinkama reikšmė
+                  type: missing
+      description: Išduoda naujus prieigos ir atnaujinimo žetonus. Senasis atnaujinimo žetonas tampa negaliojantis.
+  /auth/logout:
+    post:
+      tags:
+      - Autentifikacija
+      summary: Atsijungimas
+      operationId: logout_auth_logout_post
+      responses:
+        '204':
+          description: Sėkminga užklausa, atsakymas be turinio
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+      security:
+      - HTTPBearer: []
+      description: Prisijungimo sesija pažymima kaip nebegaliojanti, jos žetonai nebeveikia.
+  /auth/me:
+    get:
+      tags:
+      - Autentifikacija
+      summary: Prisijungusio naudotojo informacija
+      operationId: me_auth_me_get
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                id: 1
+                email: skautas@example.com
+                role: admin
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+      security:
+      - HTTPBearer: []
+  /:
+    get:
+      summary: API būsenos patikrinimas
+      operationId: home__get
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema: {}
+              example:
+                message: Hoopfolio API veikia
+      tags:
+      - Sistema
+  /watchlists:
+    get:
+      summary: Stebėjimo sąrašų gavimas
+      operationId: get_watchlists_watchlists_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 10
+          title: Per Page
+      - name: name
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WatchlistResponse'
+                title: Response Get Watchlists Watchlists Get
+              example:
+              - id: 1
+                name: Demo - Bendras stebėjimas
+                purpose: Stebėti skirtingus žaidėjus ir komandas
+                owner_name: Skautas A
+                owner_id: null
+                created_at: '2026-12-03T09:24:31.758058Z'
+                _links:
+                  self: /watchlists/1
+                  entries: /watchlists/1/entries
+              - id: 2
+                name: Demo - Eurolygos komandos
+                purpose: Analizuoti Eurolygos komandų žaidimą
+                owner_name: Skautas B
+                owner_id: null
+                created_at: '2026-12-03T09:24:31.758058Z'
+                _links:
+                  self: /watchlists/2
+                  entries: /watchlists/2/entries
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - query
+                  - per_page
+                  msg: Netinkama reikšmė
+                  type: less_than_equal
+      tags:
+      - Stebėjimo sąrašai
+      description: Puslapiuojamas sąrašas. Filtravimas pagal pavadinimo dalį (name).
+    post:
+      summary: Stebėjimo sąrašo sukūrimas
+      operationId: create_watchlist_watchlists_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchlistCreate'
+            example:
+              name: LKL jaunieji gynėjai
+              purpose: Ieškoti jaunų įžaidėjų 2027 m. sezonui
+              owner_name: Analitikas A
+      responses:
+        '201':
+          description: Resursas sukurtas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistResponse'
+              example:
+                id: 6
+                name: LKL jaunieji gynėjai
+                purpose: Ieškoti jaunų įžaidėjų 2027 m. sezonui
+                owner_name: Analitikas A
+                owner_id: 2
+                created_at: '2026-12-03T09:35:52.330645Z'
+                _links:
+                  self: /watchlists/6
+                  entries: /watchlists/6/entries
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - name
+                  msg: Netinkama reikšmė
+                  type: string_too_short
+                - loc:
+                  - body
+                  - owner_name
+                  msg: Netinkama reikšmė
+                  type: missing
+      tags:
+      - Stebėjimo sąrašai
+      description: Leidžiama analyst ir admin rolėms. Sukūręs naudotojas tampa sąrašo savininku.
+  /watchlists/{watchlist_id}:
+    get:
+      summary: Vieno stebėjimo sąrašo gavimas
+      operationId: get_watchlist_watchlists__watchlist_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistResponse'
+              example:
+                id: 2
+                name: Demo - Eurolygos komandos
+                purpose: Analizuoti Eurolygos komandų žaidimą
+                owner_name: Skautas B
+                owner_id: null
+                created_at: '2026-12-03T09:24:31.758058Z'
+                _links:
+                  self: /watchlists/2
+                  entries: /watchlists/2/entries
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebėjimo sąrašas nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - watchlist_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Stebėjimo sąrašai
+    put:
+      summary: Stebėjimo sąrašo atnaujinimas
+      operationId: update_watchlist_watchlists__watchlist_id__put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchlistCreate'
+            example:
+              name: LKL jaunieji gynėjai
+              purpose: Ieškoti jaunų įžaidėjų ir atakuojančių gynėjų 2027 m. sezonui
+              owner_name: Analitikas A
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistResponse'
+              example:
+                id: 6
+                name: LKL jaunieji gynėjai
+                purpose: Ieškoti jaunų įžaidėjų ir atakuojančių gynėjų 2027 m. sezonui
+                owner_name: Analitikas A
+                owner_id: 2
+                created_at: '2026-12-03T09:35:52.330645Z'
+                _links:
+                  self: /watchlists/6
+                  entries: /watchlists/6/entries
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebėjimo sąrašas nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - name
+                  msg: Netinkama reikšmė
+                  type: string_too_short
+                - loc:
+                  - body
+                  - owner_name
+                  msg: Netinkama reikšmė
+                  type: missing
+      tags:
+      - Stebėjimo sąrašai
+      description: Leidžiama sąrašo savininkui (analyst) arba admin.
+    delete:
+      summary: Stebėjimo sąrašo ištrynimas
+      operationId: delete_watchlist_watchlists__watchlist_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      responses:
+        '204':
+          description: Sėkminga užklausa, atsakymas be turinio
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebėjimo sąrašas nerastas
+        '409':
+          description: Konfliktas su esama resursų būsena
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Negalima ištrinti sąrašo, kuriame yra stebimų objektų
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - watchlist_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Stebėjimo sąrašai
+      description: Leidžiama sąrašo savininkui (analyst) arba admin. Sąrašo, kuriame yra objektų, ištrinti negalima.
+  /watchlists/{watchlist_id}/entries:
+    get:
+      summary: Sąrašo stebimų objektų gavimas
+      operationId: get_watchlist_entries_watchlists__watchlist_id__entries_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 10
+          title: Per Page
+      - name: target_type
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/TargetType'
+          - type: 'null'
+          title: Target Type
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/EntryStatus'
+          - type: 'null'
+          title: Status
+      - name: priority
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/Priority'
+          - type: 'null'
+          title: Priority
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WatchlistEntryResponse'
+                title: Response Get Watchlist Entries Watchlists  Watchlist Id  Entries Get
+              example:
+              - id: 1
+                watchlist_id: 1
+                target_type: player
+                target_name: Lukas Valaitis
+                status: watching
+                priority: high
+                context: Vertinti perdavimus ir aikštės matymą
+                _links:
+                  self: /watchlists/1/entries/1
+                  watchlist: /watchlists/1
+                  reports: /watchlists/1/entries/1/reports
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebėjimo sąrašas nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - query
+                  - status
+                  msg: Netinkama reikšmė
+                  type: enum
+      tags:
+      - Stebimi objektai
+      description: Puslapiuojamas sąrašas. Filtravimas pagal target_type, status ir priority.
+    post:
+      summary: Stebimo objekto pridėjimas
+      operationId: create_watchlist_entry_watchlists__watchlist_id__entries_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchlistEntryCreate'
+            example:
+              target_type: player
+              target_name: Mantas Rubštavičius
+              status: watching
+              priority: high
+              context: Stebėti gynybą prieš aukštesnius gynėjus
+      responses:
+        '201':
+          description: Resursas sukurtas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistEntryResponse'
+              example:
+                id: 11
+                watchlist_id: 6
+                target_type: player
+                target_name: Mantas Rubštavičius
+                status: watching
+                priority: high
+                context: Stebėti gynybą prieš aukštesnius gynėjus
+                _links:
+                  self: /watchlists/6/entries/11
+                  watchlist: /watchlists/6
+                  reports: /watchlists/6/entries/11/reports
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebėjimo sąrašas nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - target_type
+                  msg: Netinkama reikšmė
+                  type: enum
+      tags:
+      - Stebimi objektai
+      description: Leidžiama sąrašo savininkui (analyst) arba admin.
+  /watchlists/{watchlist_id}/entries/{entry_id}:
+    get:
+      summary: Vieno stebimo objekto gavimas
+      operationId: get_watchlist_entry_watchlists__watchlist_id__entries__entry_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistEntryResponse'
+              example:
+                id: 11
+                watchlist_id: 6
+                target_type: player
+                target_name: Mantas Rubštavičius
+                status: watching
+                priority: high
+                context: Stebėti gynybą prieš aukštesnius gynėjus
+                _links:
+                  self: /watchlists/6/entries/11
+                  watchlist: /watchlists/6
+                  reports: /watchlists/6/entries/11/reports
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebimas objektas šiame sąraše nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - entry_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Stebimi objektai
+      description: Jei objektas nepriklauso nurodytam sąrašui, grąžinamas 404.
+    put:
+      summary: Stebimo objekto atnaujinimas
+      operationId: update_watchlist_entry_watchlists__watchlist_id__entries__entry_id__put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WatchlistEntryCreate'
+            example:
+              target_type: player
+              target_name: Mantas Rubštavičius
+              status: watching
+              priority: medium
+              context: Stebėti gynybą prieš aukštesnius gynėjus
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatchlistEntryResponse'
+              example:
+                id: 11
+                watchlist_id: 6
+                target_type: player
+                target_name: Mantas Rubštavičius
+                status: watching
+                priority: medium
+                context: Stebėti gynybą prieš aukštesnius gynėjus
+                _links:
+                  self: /watchlists/6/entries/11
+                  watchlist: /watchlists/6
+                  reports: /watchlists/6/entries/11/reports
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebimas objektas šiame sąraše nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - target_type
+                  msg: Netinkama reikšmė
+                  type: enum
+      tags:
+      - Stebimi objektai
+      description: Leidžiama sąrašo savininkui (analyst) arba admin.
+    delete:
+      summary: Stebimo objekto ištrynimas
+      operationId: delete_watchlist_entry_watchlists__watchlist_id__entries__entry_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      responses:
+        '204':
+          description: Sėkminga užklausa, atsakymas be turinio
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebimas objektas šiame sąraše nerastas
+        '409':
+          description: Konfliktas su esama resursų būsena
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Negalima ištrinti objekto, kuris turi skautavimo ataskaitų
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - entry_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Stebimi objektai
+      description: Leidžiama sąrašo savininkui (analyst) arba admin. Objekto, turinčio ataskaitų, ištrinti negalima.
+  /watchlists/{watchlist_id}/entries/{entry_id}/reports:
+    get:
+      summary: Objekto ataskaitų gavimas
+      operationId: get_scouting_reports_watchlists__watchlist_id__entries__entry_id__reports_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 10
+          title: Per Page
+      - name: scout_name
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Scout Name
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScoutingReportResponse'
+                title: Response Get Scouting Reports Watchlists  Watchlist Id  Entries  Entry Id  Reports Get
+              example:
+              - scout_name: Skautas B
+                observation_date: '2026-09-18'
+                strengths: Greiti sprendimai puolime
+                weaknesses: Kartais skuba atakuodamas
+                insights: Gerai žaidžia du prieš du
+                conclusion: Perspektyvus įžaidėjas
+                statistics_note: Demonstracinė puolimo situacijų analizė
+                offense_rating: 9
+                defense_rating: 6
+                id: 2
+                entry_id: 1
+                author_id: null
+                overall_rating: 7.5
+                _links:
+                  self: /watchlists/1/entries/1/reports/2
+                  entry: /watchlists/1/entries/1
+                  watchlist: /watchlists/1
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebimas objektas šiame sąraše nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - query
+                  - per_page
+                  msg: Netinkama reikšmė
+                  type: less_than_equal
+      tags:
+      - Skautavimo ataskaitos
+      description: Puslapiuojamas sąrašas. Filtravimas pagal skauto vardo dalį (scout_name).
+    post:
+      summary: Skautavimo ataskaitos sukūrimas
+      operationId: create_scouting_report_watchlists__watchlist_id__entries__entry_id__reports_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScoutingReportCreate'
+            example:
+              scout_name: Analitikas A
+              observation_date: '2026-11-22'
+              strengths: Greitas pirmas žingsnis, gerai mato aikštę
+              weaknesses: Nestabilus tritaškių metimas
+              insights: Efektyviausias greito puolimo situacijose
+              conclusion: Verta toliau stebėti kitą mėnesį
+              statistics_note: 12,4 taško ir 5,1 rezultatyvaus perdavimo per rungtynes
+              offense_rating: 8
+              defense_rating: 6
+      responses:
+        '201':
+          description: Resursas sukurtas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoutingReportResponse'
+              example:
+                scout_name: Analitikas A
+                observation_date: '2026-11-22'
+                strengths: Greitas pirmas žingsnis, gerai mato aikštę
+                weaknesses: Nestabilus tritaškių metimas
+                insights: Efektyviausias greito puolimo situacijose
+                conclusion: Verta toliau stebėti kitą mėnesį
+                statistics_note: 12,4 taško ir 5,1 rezultatyvaus perdavimo per rungtynes
+                offense_rating: 8
+                defense_rating: 6
+                id: 11
+                entry_id: 11
+                author_id: 2
+                overall_rating: 7.0
+                _links:
+                  self: /watchlists/6/entries/11/reports/11
+                  entry: /watchlists/6/entries/11
+                  watchlist: /watchlists/6
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Stebimas objektas šiame sąraše nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - offense_rating
+                  msg: Netinkama reikšmė
+                  type: less_than_equal
+      tags:
+      - Skautavimo ataskaitos
+      description: Leidžiama sąrašo savininkui (analyst) arba admin. overall_rating apskaičiuojamas automatiškai.
+  /watchlists/{watchlist_id}/entries/{entry_id}/reports/{report_id}:
+    get:
+      summary: Vienos ataskaitos gavimas
+      operationId: get_scouting_report_watchlists__watchlist_id__entries__entry_id__reports__report_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Report Id
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoutingReportResponse'
+              example:
+                scout_name: Skautas A
+                observation_date: '2026-09-10'
+                strengths: Tikslūs perdavimai ir geras aikštės matymas
+                weaknesses: Nestabili individuali gynyba
+                insights: Gerai valdo rungtynių tempą
+                conclusion: Verta tęsti stebėjimą
+                statistics_note: Demonstracinė perdavimų analizė
+                offense_rating: 8
+                defense_rating: 6
+                id: 1
+                entry_id: 1
+                author_id: null
+                overall_rating: 7.0
+                _links:
+                  self: /watchlists/1/entries/1/reports/1
+                  entry: /watchlists/1/entries/1
+                  watchlist: /watchlists/1
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Skautavimo ataskaita nerasta
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - report_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Skautavimo ataskaitos
+    put:
+      summary: Skautavimo ataskaitos atnaujinimas
+      operationId: update_scouting_report_watchlists__watchlist_id__entries__entry_id__reports__report_id__put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Report Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScoutingReportCreate'
+            example:
+              scout_name: Analitikas A
+              observation_date: '2026-11-22'
+              strengths: Greitas pirmas žingsnis, gerai mato aikštę
+              weaknesses: Nestabilus tritaškių metimas
+              insights: Efektyviausias greito puolimo situacijose
+              conclusion: Verta toliau stebėti kitą mėnesį
+              statistics_note: null
+              offense_rating: 8
+              defense_rating: 7
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoutingReportResponse'
+              example:
+                scout_name: Analitikas A
+                observation_date: '2026-11-22'
+                strengths: Greitas pirmas žingsnis, gerai mato aikštę
+                weaknesses: Nestabilus tritaškių metimas
+                insights: Efektyviausias greito puolimo situacijose
+                conclusion: Verta toliau stebėti kitą mėnesį
+                statistics_note: null
+                offense_rating: 8
+                defense_rating: 7
+                id: 11
+                entry_id: 11
+                author_id: 2
+                overall_rating: 7.5
+                _links:
+                  self: /watchlists/6/entries/11/reports/11
+                  entry: /watchlists/6/entries/11
+                  watchlist: /watchlists/6
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Skautavimo ataskaita nerasta
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - offense_rating
+                  msg: Netinkama reikšmė
+                  type: less_than_equal
+      tags:
+      - Skautavimo ataskaitos
+      description: Leidžiama ataskaitos autoriui (analyst) arba admin.
+    delete:
+      summary: Skautavimo ataskaitos ištrynimas
+      operationId: delete_scouting_report_watchlists__watchlist_id__entries__entry_id__reports__report_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: watchlist_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Watchlist Id
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Entry Id
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Report Id
+      responses:
+        '204':
+          description: Sėkminga užklausa, atsakymas be turinio
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Skautavimo ataskaita nerasta
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - path
+                  - report_id
+                  msg: Netinkama reikšmė
+                  type: int_parsing
+      tags:
+      - Skautavimo ataskaitos
+      description: Leidžiama ataskaitos autoriui (analyst) arba admin.
+  /dashboard:
+    get:
+      summary: Suvestinė
+      operationId: get_dashboard_dashboard_get
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema: {}
+              example:
+                total_watchlists: 5
+                total_entries: 10
+                total_reports: 10
+                watchlists:
+                - id: 1
+                  name: Demo - Bendras stebėjimas
+                  entries_count: 4
+                  reports_count: 6
+                - id: 2
+                  name: Demo - Eurolygos komandos
+                  entries_count: 2
+                  reports_count: 1
+                - id: 3
+                  name: Demo - Perspektyvūs aukštaūgiai
+                  entries_count: 1
+                  reports_count: 1
+                - id: 4
+                  name: Demo - Komandinė gynyba
+                  entries_count: 2
+                  reports_count: 1
+                - id: 5
+                  name: Demo - Atakuojantys gynėjai
+                  entries_count: 1
+                  reports_count: 1
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+      security:
+      - HTTPBearer: []
+      tags:
+      - Suvestinė
+      description: 'Sujungia sąrašų, stebimų objektų ir ataskaitų informaciją: bendri kiekiai ir kiekvieno sąrašo
+        statistika.'
+  /admin/users:
+    get:
+      summary: Naudotojų sąrašas
+      operationId: get_users_admin_users_get
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/UserResponse'
+                type: array
+                title: Response Get Users Admin Users Get
+              example:
+              - id: 1
+                email: skautas@example.com
+                role: admin
+              - id: 2
+                email: analyst@example.com
+                role: analyst
+              - id: 3
+                email: reader@example.com
+                role: reader
+              - id: 4
+                email: naujas.skautas@example.com
+                role: reader
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+      security:
+      - HTTPBearer: []
+      tags:
+      - Administravimas
+      description: Tik admin rolei.
+  /admin/users/{user_id}/role:
+    put:
+      summary: Naudotojo rolės keitimas
+      operationId: change_user_role_admin_users__user_id__role_put
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeRoleData'
+            example:
+              role: analyst
+      responses:
+        '200':
+          description: Sėkminga užklausa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                id: 4
+                email: naujas.skautas@example.com
+                role: analyst
+        '401':
+          description: Naudotojas neprisijungęs arba žetonas nebegalioja
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Prisijungimas nebegalioja
+        '403':
+          description: Neturite teisės atlikti šio veiksmo
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Neturite teisės atlikti šio veiksmo
+        '404':
+          description: Resursas nerastas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                detail: Naudotojas nerastas
+        '422':
+          description: Netinkami užklausos duomenys
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+              example:
+                detail:
+                - loc:
+                  - body
+                  - role
+                  msg: Netinkama reikšmė
+                  type: enum
+      tags:
+      - Administravimas
+      description: Tik admin rolei.
+components:
+  schemas:
+    ChangeRoleData:
+      properties:
+        role:
+          $ref: '#/components/schemas/UserRole'
+      type: object
+      required:
+      - role
+      title: ChangeRoleData
+    EntryStatus:
+      type: string
+      enum:
+      - new
+      - watching
+      - closed
+      title: EntryStatus
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LoginData:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginData
+    Priority:
+      type: string
+      enum:
+      - low
+      - medium
+      - high
+      title: Priority
+    RefreshData:
+      properties:
+        refresh_token:
+          type: string
+          title: Refresh Token
+      type: object
+      required:
+      - refresh_token
+      title: RefreshData
+    RegisterData:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 8
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: RegisterData
+    ScoutingReportCreate:
+      properties:
+        scout_name:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Scout Name
+        observation_date:
+          type: string
+          format: date
+          title: Observation Date
+        strengths:
+          type: string
+          minLength: 1
+          title: Strengths
+        weaknesses:
+          type: string
+          minLength: 1
+          title: Weaknesses
+        insights:
+          type: string
+          minLength: 1
+          title: Insights
+        conclusion:
+          type: string
+          minLength: 1
+          title: Conclusion
+        statistics_note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Statistics Note
+        offense_rating:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Offense Rating
+        defense_rating:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Defense Rating
+      type: object
+      required:
+      - scout_name
+      - observation_date
+      - strengths
+      - weaknesses
+      - insights
+      - conclusion
+      - offense_rating
+      - defense_rating
+      title: ScoutingReportCreate
+    ScoutingReportResponse:
+      properties:
+        scout_name:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Scout Name
+        observation_date:
+          type: string
+          format: date
+          title: Observation Date
+        strengths:
+          type: string
+          minLength: 1
+          title: Strengths
+        weaknesses:
+          type: string
+          minLength: 1
+          title: Weaknesses
+        insights:
+          type: string
+          minLength: 1
+          title: Insights
+        conclusion:
+          type: string
+          minLength: 1
+          title: Conclusion
+        statistics_note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Statistics Note
+        offense_rating:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Offense Rating
+        defense_rating:
+          type: integer
+          maximum: 10.0
+          minimum: 1.0
+          title: Defense Rating
+        id:
+          type: integer
+          title: Id
+        entry_id:
+          type: integer
+          title: Entry Id
+        author_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Author Id
+        overall_rating:
+          type: number
+          title: Overall Rating
+          readOnly: true
+        _links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+          readOnly: true
+      type: object
+      required:
+      - scout_name
+      - observation_date
+      - strengths
+      - weaknesses
+      - insights
+      - conclusion
+      - offense_rating
+      - defense_rating
+      - id
+      - entry_id
+      - author_id
+      - overall_rating
+      - _links
+      title: ScoutingReportResponse
+    TargetType:
+      type: string
+      enum:
+      - player
+      - team
+      title: TargetType
+    TokenResponse:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        refresh_token:
+          type: string
+          title: Refresh Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+      type: object
+      required:
+      - access_token
+      - refresh_token
+      title: TokenResponse
+    UserResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        email:
+          type: string
+          format: email
+          title: Email
+        role:
+          $ref: '#/components/schemas/UserRole'
+      type: object
+      required:
+      - id
+      - email
+      - role
+      title: UserResponse
+    UserRole:
+      type: string
+      enum:
+      - reader
+      - analyst
+      - admin
+      title: UserRole
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    WatchlistCreate:
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Name
+        purpose:
+          type: string
+          minLength: 1
+          title: Purpose
+        owner_name:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Owner Name
+      type: object
+      required:
+      - name
+      - purpose
+      - owner_name
+      title: WatchlistCreate
+    WatchlistEntryCreate:
+      properties:
+        target_type:
+          $ref: '#/components/schemas/TargetType'
+        target_name:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Target Name
+        status:
+          $ref: '#/components/schemas/EntryStatus'
+        priority:
+          $ref: '#/components/schemas/Priority'
+        context:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Context
+      type: object
+      required:
+      - target_type
+      - target_name
+      - status
+      - priority
+      title: WatchlistEntryCreate
+    WatchlistEntryResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        watchlist_id:
+          type: integer
+          title: Watchlist Id
+        target_type:
+          $ref: '#/components/schemas/TargetType'
+        target_name:
+          type: string
+          title: Target Name
+        status:
+          $ref: '#/components/schemas/EntryStatus'
+        priority:
+          $ref: '#/components/schemas/Priority'
+        context:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Context
+        _links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+          readOnly: true
+      type: object
+      required:
+      - id
+      - watchlist_id
+      - target_type
+      - target_name
+      - status
+      - priority
+      - context
+      - _links
+      title: WatchlistEntryResponse
+    WatchlistResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        purpose:
+          type: string
+          title: Purpose
+        owner_name:
+          type: string
+          title: Owner Name
+        owner_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Owner Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        _links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+          readOnly: true
+      type: object
+      required:
+      - id
+      - name
+      - purpose
+      - owner_name
+      - owner_id
+      - created_at
+      - _links
+      title: WatchlistResponse
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+      required:
+      - detail
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
+servers:
+- url: https://hoopfolio-api.vercel.app
+  description: Publikuota versija
+- url: http://127.0.0.1:8000
+  description: Vietinis paleidimas
+tags:
+- name: Autentifikacija
+- name: Stebėjimo sąrašai
+- name: Stebimi objektai
+- name: Skautavimo ataskaitos
+- name: Suvestinė
+- name: Administravimas
+- name: Sistema

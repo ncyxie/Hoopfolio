@@ -35,7 +35,7 @@ Hoopfolio skirta krepšinio žaidėjų ir komandų stebėjimui. Sistemoje galima
 
 Duomenys perduodami per REST API JSON formatu. Autentifikacijai naudojami JWT prieigos žetonai ir atnaujinimo žetonai.
 
-[Diegimo diagrama](docs/diegimo_diagrama.png) · [Naudotojo sąsajos wireframe](docs/wireframes/)
+[Diegimo diagrama](docs/diegimo_diagrama.png) · [Naudotojo sąsajos wireframe](docs/wireframes/) · [API specifikacija](docs/api-spec.yaml)
 
 ## 3. Diegimas ir paleidimas
 
